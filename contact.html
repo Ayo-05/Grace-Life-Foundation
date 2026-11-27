@@ -64,8 +64,16 @@
     <ul class="nav-links">
       <li><a href="" data-page="index.html">Home</a></li>
       <li><a href="about" data-page="about.html">About</a></li>
-      <li><a href="programs" data-page="programs.html">Programs</a></li>
-      <li><a href="environmental-health" data-page="environmental-health.html">Environmental Health</a></li>
+      <li class="has-dropdown">
+        <button type="button" class="dropdown-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="programs-menu">Programs</button>
+        <ul class="dropdown-menu" id="programs-menu">
+          <li><a href="environmental-health" data-page="environmental-health.html">Environmental Health</a></li>
+          <li><a href="gracelifecenter" data-page="gracelifecenter.html">Grace Life Center</a></li>
+          <li><a href="programs#school-environmental-health">School Environmental Health</a></li>
+          <li><a href="programs#youth-leadership">Youth Leadership</a></li>
+          <li><a href="programs#community-sanitisation">Community Sanitisation</a></li>
+        </ul>
+      </li>
       <li><a href="blog" data-page="blog.html">Stories</a></li>
       <li><a href="volunteer" data-page="volunteer.html">Volunteer</a></li>
       <li><a href="contact" data-page="contact.html">Contact</a></li>
