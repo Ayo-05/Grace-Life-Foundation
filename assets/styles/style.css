@@ -729,3 +729,25 @@ body.modal-open{ overflow:hidden; }
 @media (max-width: 560px){
   .modal-card{ padding: 28px 22px; }
 }
+
+/* =====================================================================
+   Vision, mission & core pillars (home page)
+   ===================================================================== */
+.vm-card{
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 40px;
+}
+.vm-label{
+  font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--clay); margin: 0 0 12px;
+}
+.vm-grid{ display: grid; grid-template-columns: 1fr 1fr; }
+.vm-block{ padding: 0 36px; }
+.vm-block:first-child{ padding-left: 0; border-right: 1px solid var(--line); }
+.vm-block:last-child{ padding-right: 0; }
+.vm-text{ font-family: var(--font-display); font-size: 1.1rem; line-height: 1.35; color: var(--forest); margin: 0; }
+.vm-pillars{ margin-top: 36px; padding-top: 32px; border-top: 1px solid var(--line); }
+.pillar-grid{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.pillar-card{ background: var(--paper-dim); border-radius: 14px; padding: 20px; }
+.pillar-card svg{ width: 26px; height: 26px; color: var(--forest); margin-bottom: 14px; }
+.pillar-card h3{ font-size: 1.15rem; margin: 0; color: var(--forest); }

@@ -48,7 +48,7 @@
 /* ---------- Programs dropdown ---------- */
 .has-dropdown{ position: relative; }
 .dropdown-toggle{
-  display:inline-flex; align-items:center; gap:8px;
+  display:inline-flex; align-items:center; gap:2px;
   font: inherit; font-size: 1.1rem; font-weight: 500; color: var(--ink-soft);
   background: none; border: none; padding: 4px 0; cursor: pointer;
   transition: color .2s ease;
