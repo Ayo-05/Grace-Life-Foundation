@@ -15,6 +15,16 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-touch-fullscreen" content="yes">
 
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FDGWE38YDS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-FDGWE38YDS');
+</script>
+
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Grace Life Foundation for Social Impacts">
@@ -24,24 +34,14 @@
 <meta property="og:image" content="https://gracelifefoundation.org/assets/images/logo_og.jpg">
 <meta property="og:locale" content="en_NG">
 
-<!-- Google tag (gtag.js) -->
- <script>
-    setTimeout(function() {
-    var script = document.createElement('script');
-    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-FDGWE38YDS';
-    script.async = true;
-    document.head.appendChild(script);
-    }, 3000);
-  </script>
-
-  <!-- Facebook Meta Tags -->
-  <meta property="og:url" content="https://gracelifefoundation.org/gracelifecenter">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Grace Life Centre — Grace Life Foundation for Social Impacts">
-  <meta property="og:description" content="The proposed Grace Life Centre: a living laboratory for environmental research, learning and human capital development on five hectares of land.">
-  <meta property="og:image" content="https://gracelifefoundation.org/assets/images/logo_og.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+<!-- Facebook Meta Tags -->
+<meta property="og:url" content="https://gracelifefoundation.org/gracelifecenter">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Grace Life Centre — Grace Life Foundation for Social Impacts">
+<meta property="og:description" content="The proposed Grace Life Centre: a living laboratory for environmental research, learning and human capital development on five hectares of land.">
+<meta property="og:image" content="https://gracelifefoundation.org/assets/images/logo_og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
@@ -60,8 +60,8 @@
       <img src="assets/images/logo.jpg" alt="Grace Life Foundation Logo" class="logo-image">
       Grace Life Foundation for Social Impacts
     </a>
- <ul class="nav-links">
-      <li></li><a href="/" data-page="index.html">Main Site</a><li>
+    <ul class="nav-links">
+      <li><a href="/" data-page="index.html">Main Site</a><li>
       <!-- <li class="has-dropdown">
         <button type="button" class="dropdown-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="programs-menu">Programs</button>
         <ul class="dropdown-menu" id="programs-menu">
@@ -135,7 +135,7 @@
 
         The Centre will be developed progressively through institutional partnerships, technical collaboration, and shared commitment to its long-term vision.
       </p>
-      <strong><p style="color:var(--gold)">Project Status: <span style="color:var(--ink)">In Development</span></p></strong>
+      <!-- <strong><p style="color:var(--gold)">Project Status: <span style="color:var(--ink)">In Development</span></p></strong> -->
     </div>
   </section>
 
@@ -157,7 +157,7 @@
         Building the Centre is a shared undertaking. Its long-term value will be shaped by the knowledge, commitment, and partnerships that help bring its vision to life.
       </p>
       <strong><p style="color:var(--gold)">Project Status: <span style="color:var(--ink)">In Development</span></p></strong>
-      <a href="contact.html" style="color:var(--gold); font-weight:bold;">Contact Us Here</a>
+      <a href="contact" data-page="contact.html" style="color:var(--gold); font-weight:bold;">Contact Us</a>
     </div>
   </section>
 </main>
