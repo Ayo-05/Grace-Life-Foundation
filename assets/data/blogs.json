@@ -1,9 +1,52 @@
 [
   {
+    "id":"GLF-2026-015",
+    "title":"Where Nature Meets Culture: Exploring the Land and Its Heritage",
+    "excerpt":"An ecological walk across five hectares of land secured by Grace Life Foundation for Social Impacts became an opportunity to explore nature, appreciate ecological value, and connect with the Fulani community and its cultural heritage.",
+    "category":"grace life center",
+    "author":"Grace Life Foundation for Social Impacts",
+    "date":"2026-11-28",
+    "readTime":"4 min read time",
+    "image":"assets/images/blogs/2026-NOV29-02.jpg",
+    "content":[
+      "We took an ecological walk across the five hectares of land secured by Grace Life Foundation for Social Impacts, led by <a href='https://www.instagram.com/by.monai/'> Monai Nailah McCullough </a> a US-based ecological researcher. The walk provided an opportunity to explore the landscape, understand its natural environment, and appreciate the ecological value of the land.",
+      {
+        "type":"gallery",
+        "caption":"Photos from the outreach",
+        "items":[
+          {"type":"image","src":"assets/images/blogs/2026-NOV29-01.jpg","alt":"Highlights of our day"},
+          {"type":"image","src":"assets/images/blogs/2026-NOV29-03.jpg","alt":"Highlights of our day"},
+          {"type":"image","src":"assets/images/blogs/2026-NOV29-04.jpg","alt":"Highlights of our day"}
+        ]
+      },
+      "But the experience went beyond nature. Sharing this landscape with Fulani settlers, we embraced an opportunity to connect ecological awareness with cultural heritage. We were warmly welcomed into their community with Fura and Wara, a beautiful expression of Fulani hospitality, tradition, and identity.",
+      {
+        "type":"gallery",
+        "caption":"Photos from the outreach",
+        "items":[
+          {"type":"image","src":"assets/images/blogs/2026-NOV29-05.jpg","alt":"Highlights of our day"},
+          {"type":"image","src":"assets/images/blogs/2026-NOV29-06.jpg","alt":"Highlights of our day"},
+          {"type":"image","src":"assets/images/blogs/2026-NOV29-07.jpg","alt":"Highlights of our day"}
+        ]
+      },
+      "We believe protecting the environment must also mean recognising the people, cultures, and communities that exist within it. True environmental appreciation goes beyond the landscape; it includes understanding and respecting the people who share it.",
+      {
+        "type":"gallery",
+        "caption":"Photos from the outreach",
+        "items":[
+          {"type":"image","src":"assets/images/blogs/2026-NOV29-08.jpg","alt":"Highlights of our day"},
+          {"type":"image","src":"assets/images/blogs/2026-NOV29-09.jpg","alt":"Highlights of our day"},
+          {"type":"image","src":"assets/images/blogs/2026-NOV29-10.jpg","alt":"Highlights of our day"}
+        ]
+      } 
+    ]
+  },
+  {
     "id":"GLF-2026-014",
     "title":"When Basic Needs Remain Out of Reach: The Reality of Children in Akopari",
     "excerpt":"A community engagement in Akopari, Asa LGA, Kwara State, revealed the challenges children face in accessing safe drinking water, proper sanitation, educational resources, and healthcare.",
     "category":"Community",
+    "author":"Grace Life Foundation for Social Impacts",
     "date":"2026-10-28",
     "readTime":"4 min read time",
     "image":"assets/images/blogs/2026-OCT28-01.jpg",
@@ -41,7 +84,7 @@
     "id":"GLF-2026-013",
     "title":"The Grace Life Centre for Human Capital Development, Applied Research, Living Laboratory and Environmental Sustainability",
     "excerpt":"Five hectares secured for a proposed environmental research and learning centre",
-    "category":"upcoming project",
+    "category":"grace life center",
     "date":"2026-10-09",
     "readTime":"4 min read time",
     "image":"assets/images/blogs/preview.jpg",

@@ -57,13 +57,6 @@
 .eh-contrast-item-main p{ color: var(--white); }
 .eh-contrast-item-main .program-tag{ color: var(--gold-soft); }
 
-/* Local Governments */
-.eh-lga-select{ max-width: 360px; margin-bottom: 40px; }
-.eh-panel[hidden]{ display:none; }
-.eh-panel h2{ margin-bottom: 6px; }
-.eh-panel h3{ margin-top: 1.6em; font-size: 1.3rem; }
-.eh-panel p{ font-size: 1.05rem; }
-
 /*post body  */
 .post-body-eh{ max-width: 1200px; margin: 0 auto; padding: 30px 10px; }
 .post-body p{ font-size:1.3rem; color: var(--ink); }
@@ -107,3 +100,25 @@
 /* Photo grid: four across, two on phones */
 .post-gallery.eh-gallery-4{ grid-template-columns: repeat(4, 1fr); margin-bottom:5px;}
 .post-gallery.eh-gallery-4 .gallery-item{ height: 230px; }
+
+/* Documentary video (click to play) */
+.eh-documentary h2{ font-size: 1.3rem; margin-top:10px; text-align: center; text-transform: uppercase; color: var(--gold);}
+.eh-documentary p{ font-size: 1.05rem; text-align: center;  margin: 6px 0 20px; }
+.eh-documentary[hidden]{ display:none; }
+.eh-documentary{ scroll-margin-top: 90px; }
+.eh-video-player{
+  position: relative; width: 100%; max-width: 720px; aspect-ratio: 16 / 9; margin: 20px auto 10px;
+  border-radius: var(--radius); overflow: hidden; background: #000 center / cover no-repeat;
+}
+.eh-video-play{
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.eh-video-play::before{
+  content: ""; width: 68px; height: 48px; transition: transform .2s ease;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 48'%3E%3Cpath d='M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55C3.97 2.33 2.27 4.81 1.48 7.74.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z' fill='%23f00'/%3E%3Cpath d='M45 24 27 14v20' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.eh-video-play:hover::before, .eh-video-play:focus-visible::before{ transform: scale(1.1); }
+.eh-video-player iframe{ position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.eh-video-link-row{ font-size: 0.95rem; margin: 0 0 20px; text-align: center; }
+.eh-video-link{ color: var(--ink-soft); text-decoration: underline; }

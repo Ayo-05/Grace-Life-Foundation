@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   initNav();
+  initDropdown();
   initScrollTop();
   initStatRings();
   markActiveNav();
@@ -44,6 +45,40 @@ function markActiveNav(){
     } else {
       link.classList.remove('nav-active');
     }
+  });
+
+  // Highlight the "Programs" toggle when the current page is inside the dropdown
+  // (program anchors point to programs.html, other items use data-page)
+  document.querySelectorAll('.has-dropdown').forEach(item => {
+    const toggle = item.querySelector('.dropdown-toggle');
+    const onProgramsPage = current === 'programs.html';
+    const hasActiveChild = item.querySelector('.dropdown-menu a.nav-active');
+    if(toggle) toggle.classList.toggle('nav-active', onProgramsPage || !!hasActiveChild);
+  });
+}
+
+/* Programs dropdown: click/tap to open (hover also works on desktop via media.css) */
+function initDropdown(){
+  document.querySelectorAll('.has-dropdown').forEach(item => {
+    const toggle = item.querySelector('.dropdown-toggle');
+    if(!toggle) return;
+
+    const setOpen = (open) => {
+      item.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(!item.classList.contains('open'));
+    });
+
+    // Choosing an item closes the menu
+    item.querySelectorAll('.dropdown-menu a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+
+    // Click outside or Escape closes it
+    document.addEventListener('click', (e) => { if(!item.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if(e.key === 'Escape') setOpen(false); });
   });
 }
 

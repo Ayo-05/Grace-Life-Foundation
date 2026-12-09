@@ -44,3 +44,47 @@
 .hamburger.open span:nth-child(1){ transform: translateY(7px) rotate(45deg); }
 .hamburger.open span:nth-child(2){ opacity:0; }
 .hamburger.open span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- Programs dropdown ---------- */
+.has-dropdown{ position: relative; }
+.dropdown-toggle{
+  display:inline-flex; align-items:center; gap:2px;
+  font: inherit; font-size: 1.1rem; font-weight: 500; color: var(--ink-soft);
+  background: none; border: none; padding: 4px 0; cursor: pointer;
+  transition: color .2s ease;
+}
+.dropdown-toggle:hover, .has-dropdown.open .dropdown-toggle{ color: var(--forest); }
+.dropdown-toggle::after{
+  content:""; width:6px; height:6px;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px); transition: transform .2s ease;
+}
+.has-dropdown.open .dropdown-toggle::after{ transform: rotate(-135deg) translateY(-2px); }
+.dropdown-toggle.nav-active{
+  color: var(--forest); font-weight: 600;
+  text-decoration: underline; text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px; text-underline-offset: 8px;
+}
+
+.dropdown-menu{
+  display:none; position:absolute; top: calc(100% + 12px); left: -14px; min-width: 200px;
+  background: var(--white); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(22,52,42,0.12); padding: 8px; z-index: 120;
+}
+.dropdown-menu::before{ content:""; position:absolute; left:0; right:0; top:-12px; height:12px; } /* hover bridge */
+.dropdown-menu a{ display:block; padding: 10px 14px; border-radius: 10px; white-space: nowrap; font-size: 1rem; }
+.dropdown-menu a:hover{ background: var(--paper-dim); }
+.nav-links .dropdown-menu a.nav-active{ background: var(--paper-dim); }
+.nav-links .dropdown-menu a.nav-active::after{ display:none; }
+.has-dropdown.open .dropdown-menu{ display:block; }
+
+
+/* ---------- Program anchors (programs.html) ----------
+   Offsets the sticky header so a dropdown link doesn't land under it,
+   and briefly highlights the card you were sent to. */
+.program-card-program{ scroll-margin-top: 110px; }
+.program-card-program:target{ animation: program-flash 1.6s ease-out; }
+@keyframes program-flash{
+  0%{ box-shadow: 0 0 0 3px var(--gold), 0 18px 40px rgba(22,52,42,0.12); }
+  100%{ box-shadow: 0 0 0 3px transparent; }
+}

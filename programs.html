@@ -14,8 +14,6 @@
 <link rel="apple-touch-icon" href="assets/images/logo.jpg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-touch-fullscreen" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-touch-fullscreen" content="yes">
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FDGWE38YDS"></script>
@@ -63,10 +61,20 @@
       <img src="assets/images/logo.jpg" alt="Grace Life Foundation Logo" class="logo-image">
       Grace Life Foundation for Social Impacts
     </a>
-    <ul class="nav-links">
+   <ul class="nav-links">
       <li><a href="/" data-page="index.html">Home</a></li>
       <li><a href="about" data-page="about.html">About</a></li>
-      <li><a href="programs" data-page="programs.html">Programs</a></li>
+      <li class="has-dropdown">
+        <button type="button" class="dropdown-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="programs-menu">Programs</button>
+        <ul class="dropdown-menu" id="programs-menu">
+          <li><a href="environmental-health" data-page="environmental-health.html">Environmental Health</a></li>
+          <li><a href="gracelifecenter" data-page="gracelifecenter.html">Grace Life Center</a></li>
+          <li><a href="programs#school-environmental-health">School Environmental Health</a></li>
+          <li><a href="programs#youth-leadership">Youth Leadership</a></li>
+          <li><a href="programs#community-sanitisation">Community Sanitisation</a></li>
+        </ul>
+      </li>
+      <!-- <li><a href="environmental-health" data-page="environmental-health.html">Environmental Health</a></li> -->
       <li><a href="blog" data-page="blog.html">Stories</a></li>
       <li><a href="volunteer" data-page="volunteer.html">Volunteer</a></li>
       <li><a href="contact" data-page="contact.html">Contact</a></li>
@@ -96,7 +104,7 @@
     <div class="container">
       <div class="program-grid-program">
 
-        <article class="program-card-program">
+        <article class="program-card-program" id="school-environmental-health">
           <div class="program-icon-program">
             <img src="assets/images/2026-JUN27-17.jpg" alt="Students taking part in the Environmental Health and Sustainability Education Programme">
           </div>
@@ -120,7 +128,7 @@
           </div>
         </article>
 
-        <article class="program-card-program">
+        <article class="program-card-program" id="youth-leadership">
           <div class="program-icon-program">
             <img src="assets/images/program2-image.jpeg" alt="Youth leaders trained in environmental stewardship and community advocacy">
           </div>
@@ -133,7 +141,7 @@
           </div>
         </article>
 
-        <article class="program-card-program">
+        <article class="program-card-program" id="community-sanitisation">
           <div class="program-icon-program">
             <img src="assets/images/2026-JUN27-08.jpg" alt="Community sanitisation and mobilisation outreach event">
           </div>
