@@ -118,7 +118,7 @@ p{ margin: 0 0 1em; }
 .stats-section{ padding: 90px 0; background: var(--paper); }
 
 .stats-grid{
-  display:grid; grid-template-columns: repeat(2, 1fr); 
+  display:grid; grid-template-columns: repeat(3, 1fr); 
   gap: 25px; margin-top: 50px;
 }
 
