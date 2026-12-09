@@ -586,9 +586,21 @@ textarea{ resize: vertical; min-height:120px; }
 }
 .gender-option:has(input:focus-visible){ outline:2px solid var(--gold); outline-offset:2px; }
 .gender-option:hover{ border-color: var(--forest); }
-.form-status{ margin-top:16px; font-weight:600; font-size:0.92rem; }
-.form-status.success{ color: var(--leaf); }
-.form-status.error{ color: var(--clay); }
+/* Feedback alert above the submit button */
+.form-status{ margin: 0 0 16px; font-weight:600; font-size:0.92rem; line-height:1.5; }
+.form-status:empty{ display:none; }
+.form-status.success, .form-status.error, .form-status.info{
+  padding: 14px 16px; border-radius:12px;
+  border:1px solid var(--line); background: var(--paper-dim); color: var(--ink);
+}
+.form-status.success{ border-color: var(--leaf); background:#eef6ef; background: color-mix(in srgb, var(--leaf) 12%, #fff); }
+.form-status.error{ border-color: var(--clay); background:#fbeeea; background: color-mix(in srgb, var(--clay) 10%, #fff); }
+.form-status.info{ border-color: var(--forest); }
+
+/* Field-level errors */
+.form-error{ font-size:0.8rem; color: var(--clay); margin-top:6px; }
+.form-group.has-error input, .form-group.has-error select, .form-group.has-error textarea{ border-color: var(--clay); }
+.form-group.has-error .gender-selection{ outline:2px solid var(--clay); outline-offset:6px; border-radius:12px; }
 /* Contact */
 .contact-info-card{
   background: var(--forest-deep);
