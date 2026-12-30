@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if(el.max !== '' && n > Number(el.max)) return 'Please enter a valid age.';
       }
       if(el === phoneInput && !INTL_PHONE_PATTERN.test(normalizePhone(value))){
-        return 'Enter a valid phone number (7–15 digits), e.g. +1 415 555 0132 or +44 7911 123456.';
+        return `Enter a valid phone number (7–15 digits). ${phoneHintDefault}`;
       }
       return '';
     }
