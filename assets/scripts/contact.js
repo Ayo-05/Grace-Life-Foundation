@@ -71,8 +71,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* ---------- Field checks ---------- */
-    // Matches Nigerian mobile numbers in local (0801...) or international (+234 801...) format.
-    const NG_PHONE_PATTERN = /^(?:\+234|0)[789][01]\d{8}$/;
+    // Accepts international numbers: an optional leading +, then 7–15 digits.
+    const INTL_PHONE_PATTERN = /^\+?\d{7,15}$/;
     const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
     const MISSING = {
@@ -82,6 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
       email: 'Please enter your email address.',
       phone: 'Please enter your phone number.',
       location: 'Please select your location.',
+      location_other: 'Please tell us your location.',
       message: form.id === 'contact-form' ? 'Please type your message.' : 'Please tell us a little about yourself.'
     };
 
@@ -116,8 +117,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if(el.min !== '' && n < Number(el.min)) return key === 'age' ? 'You must be 18 or older to volunteer.' : `The minimum is ${el.min}.`;
         if(el.max !== '' && n > Number(el.max)) return 'Please enter a valid age.';
       }
-      if(el === phoneInput && !NG_PHONE_PATTERN.test(normalizePhone(value))){
-        return 'Enter a valid Nigerian number, e.g. 0801 234 5678 or +234 801 234 5678.';
+      if(el === phoneInput && !INTL_PHONE_PATTERN.test(normalizePhone(value))){
+        return 'Enter a valid phone number (7–15 digits), e.g. +1 415 555 0132 or +44 7911 123456.';
       }
       return '';
     }
@@ -186,9 +187,41 @@ document.addEventListener('DOMContentLoaded', () => {
       phoneInput.addEventListener('blur', liveCheckPhone);
     }
 
+    /* ---------- "Other" location: reveal a text field when chosen ---------- */
+    const locationSelect = form.querySelector('#location');
+    const otherGroup = form.querySelector('#location-other-group');
+    const otherInput = form.querySelector('#location-other');
+
+    function resetOtherLocation(){
+      if(!otherGroup || !otherInput) return;
+      otherGroup.hidden = true;
+      otherInput.required = false;
+      otherInput.value = '';
+      showError(otherInput, '');
+    }
+
+    if(locationSelect && otherGroup && otherInput){
+      locationSelect.addEventListener('change', () => {
+        if(locationSelect.value === 'other'){
+          otherGroup.hidden = false;
+          otherInput.required = true;
+          otherInput.focus({ preventScroll: true });
+        } else {
+          resetOtherLocation();
+        }
+      });
+
+      // Clear the custom-location error as soon as the visitor types something.
+      otherInput.addEventListener('input', () => {
+        const group = otherInput.closest('.form-group');
+        if(group && group.classList.contains('has-error')) showError(otherInput, check(otherInput));
+      });
+    }
+
     function resetFormVisuals(){
       form.reset();
       genderOptions.forEach(o => o.classList.remove('is-checked'));
+      resetOtherLocation();
       getControls().forEach(el => showError(el, ''));
     }
 
@@ -235,6 +268,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
       try {
         const formData = new FormData(form);
+
+        // When "Other" is chosen, send the custom text as the final location
+        // instead of the literal word "other", and drop the helper field.
+        if(locationSelect && locationSelect.value === 'other' && otherInput){
+          formData.set('location', otherInput.value.trim());
+          formData.delete('location_other');
+        }
 
         const response = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
